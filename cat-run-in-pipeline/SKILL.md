@@ -1,7 +1,7 @@
 ---
 name: cat-run-in-pipeline
 description: >
-  CAT running unattended, in a CI/CD pipeline (Azure DevOps, GitHub Actions, GitLab,
+  Autonomous runs of CAT, in a CI/CD pipeline (Azure DevOps, GitHub Actions, GitLab,
   Jenkins) or a scheduler (cron, Windows Task Scheduler, SQL Server Agent, a notebook job):
   what the step needs around the one run command, which plan allows it, where the key and
   the secrets live, how the run becomes a red or green verdict — CAT CLI's own exit code, or
@@ -36,9 +36,13 @@ Then the platform guide, a starting point, not a finished pipeline:
 
 ## The rules a step must obey
 
-- **Enterprise only.** A run started by a CI/CD platform or a scheduler is refused on every
-  other plan, and from CAT 3.0 a pipeline without a valid license key stops before any test
-  runs. Map the secret that holds the key to a `CAT_LICENSE_KEY` environment variable on the
+- **Enterprise only.** A run inside a CI/CD pipeline, a scheduler, an orchestrator or a
+  container is an autonomous run, also when a person starts it by hand. Starter and Team allow
+  interactive runs only: CAT refuses the autonomous runs it recognises, and from CAT 3.0 a
+  pipeline without a valid license key stops before any test runs. Never build a step or a
+  schedule around the personal access token (`CAT_PORTAL_TOKEN`) of a Starter or Team user:
+  that breaks the terms of use even where nothing refuses it (section 4,
+  https://docs.justcat.it/terms-of-use/ ); say that it needs the Enterprise plan. Map the secret that holds the key to a `CAT_LICENSE_KEY` environment variable on the
   step: that variable is the key, and a hosted agent needs no set-key step at all. A
   self-hosted agent can instead keep the key stored under the account the agent runs as, and
   then must not map the variable. Load the install skill for the tool and the key on that machine.
@@ -58,8 +62,8 @@ Then the platform guide, a starting point, not a finished pipeline:
   script and exit non-zero yourself. Load the outputs skill for the file.
 - **A non-zero exit code does not always mean the run did not happen.** With CAT CLI, `10`
   means it did, with a test that did not pass; `1` the project did not open, `2` to `8` the
-  sign-in and plan check refused it, `6` being exactly "interactive-only plan started by
-  automation". https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
+  sign-in and plan check refused it, `6` being exactly "an autonomous run on a plan that
+  allows interactive runs only". https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 - **Network position.** The agent must reach every data source the tests compare; with the
   key in place it needs no other address at run time, and the package source only at install
   time.

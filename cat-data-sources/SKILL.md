@@ -44,6 +44,14 @@ what must be installed, and the query language.
 - The full list of systems CAT can test with the provider behind each, and the `Technology`
   code to add when the file will also be opened in CAT Studio:
   https://docs.justcat.it/reference/data-sources/technologies/
+- A `.duckdb` database file goes through `DuckDB@1`, opened read-only - except the data source a
+  DuckDB output writes through, which is opened without `access_mode=READ_ONLY`; see the outputs
+  skill. So does a format or a
+  place with no provider of its own — Parquet, JSON, a folder of files, a file in S3 or Azure
+  storage: the user prepares a DuckDB database file with views over those files, outside CAT,
+  and CAT tests the views. Do not propose `DataSource=:memory:`; it works but is not supported
+  at this stage. The how-to:
+  https://docs.justcat.it/how-to-guides/data-platforms/test-parquet-json-and-other-files-with-duckdb/
 
 ## Secrets
 
@@ -59,8 +67,36 @@ https://docs.justcat.it/how-to-guides/organize-and-run-tests/use-environment-var
 
 ## Check the connection, read the result
 
-Run one trivial statement in the provider's language through CAT, with the project's own
-connection and environment:
+Test a data source right after you add or change it. CAT connects the way a test would and
+says in one line whether it works, with the driver's own message when it does not:
+
+```
+catcli ping -d <name>
+```
+
+PowerShell: `Test-CatDataSource <name>`; Python: `cat.ping_data_source(name)`. Without a name
+all data sources of the project are tested, in project order.
+
+What a pass proves depends on the provider: a database is connected to and answers a one-row
+statement; ODBC (and the OleDb providers) open the connection and stop; a file provider
+(`Excel@1`, `Yaml@1`) finds the file, `Csv@1` the folder; `Excel@2` finds the workbook and
+`Csv@2` at least one file, without loading them. The statement has a 30 second timeout and
+there are no retries. A stopped Databricks warehouse starts on the first query and can take
+minutes: test again a few minutes later.
+https://docs.justcat.it/reference/cat-cli/ping/
+
+Through a pipe `catcli ping` writes CSV (`Verdict,Name,Provider,DurationSeconds,Message`); the
+exit code is 0 when every tested data source answered and 12 when at least one did not.
+Exit code 1 means the project did not open or the name is wrong. A data source that does not
+answer is a result, not a tool error: `Success` is false in PowerShell, `success` is `False`
+in Python.
+
+Any exit code from 2 to 8 is a sign-in or plan problem, not a data source problem. Do not
+work around it; report what the message says. The codes:
+https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
+
+Once the data source answers and you want to try a statement of your own through it, `exec`
+runs one in the provider's language, with the project's own connection and environment:
 
 ```
 catcli exec -d <name> -c "SELECT 1"
@@ -68,17 +104,11 @@ catcli exec -d <name> -c "SELECT 1"
 
 Through a pipe the rows arrive as CSV with a header row; an empty field is NULL and `""` an
 empty string; the row count and a provider error go to standard error and the exit code
-stays 0.
+stays 0. The provider's error comes back in the output with exit code 0; `-l Information`
+shows what CAT does while it opens the project.
+https://docs.justcat.it/reference/cat-cli/exec/
 
-The provider's error comes back in the output with exit code 0; exit code 1 means the project
-did not open or the name is wrong; `-l Information` shows what CAT does while it opens the
-project. https://docs.justcat.it/reference/cat-cli/exec/
-
-Any exit code from 2 to 8 is a sign-in or plan problem, not a data source problem. Do not
-work around it; report what the message says. The codes:
-https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
-
-When the statement fails, read the error against these, in order:
+When a test or a statement fails, read the error against these, in order:
 
 - `%NAME%` still in the value, or an invalid connection string: the variable is not visible
   to the process running `catcli`; the how-to above has the check.
@@ -114,6 +144,7 @@ When the statement fails, read the error against these, in order:
 ClickHouse@1 https://docs.justcat.it/reference/data-sources/providers/clickhouse-1/ ·
 Csv@2 https://docs.justcat.it/reference/data-sources/providers/csv-2/ ·
 Databricks@1 https://docs.justcat.it/reference/data-sources/providers/databricks-1/ ·
+DuckDB@1 https://docs.justcat.it/reference/data-sources/providers/duckdb-1/ ·
 Dax@2 https://docs.justcat.it/reference/data-sources/providers/dax-2/ ·
 Excel@2 https://docs.justcat.it/reference/data-sources/providers/excel-2/ ·
 MySql@1 https://docs.justcat.it/reference/data-sources/providers/mysql-1/ ·

@@ -45,7 +45,8 @@ https://docs.justcat.it/reference/basics/cli-powershell-python/
 Each test ends with exactly one of four results: `Passed`, `Failed` (the expectation does not
 hold; the message says why), `Error` (the expectation could not be evaluated: a missing data
 source, a statement the provider refused, a timeout, a wrong property) or `Inconclusive`
-(not run, because the plan caps the tests per run). A test filtered out has no result at all.
+(not run, because the plan caps the tests per run or, on the Starter plan, the daily limit of
+checks was reached). A test filtered out has no result at all.
 What each means and what a result carries:
 https://docs.justcat.it/reference/tests/results/
 
@@ -60,6 +61,18 @@ program; without an output only the console text exists.
 To step through the failed tests one by one without reloading the project, and to run again
 after a fix: `catcli open`, then `run`, `result`, `rerun`.
 https://docs.justcat.it/reference/cat-cli/open/
+
+## The daily limit of checks (Starter plan)
+
+On the Starter plan, each test that ends `Passed` or `Failed` uses one of 500 checks per day,
+counted for the user's account and reset at midnight, their time. After a run, a line under
+the totals shows the checks used and left; `catcli checks` shows the same line without running
+anything and uses no check. When few are left, run only the tests the question needs (a
+filter), not the whole project. A Starter run that needs more than are left runs as many tests as
+there are checks and ends the rest `Inconclusive`; with none left, the run does not start and
+exits `7`. Report the time the limit resets; do not work around it.
+https://docs.justcat.it/reference/basics/checks-per-day/
+https://docs.justcat.it/reference/cat-cli/checks/
 
 ## The exit code
 
@@ -87,8 +100,9 @@ https://docs.justcat.it/reference/project-file/root-settings/
   tests failed.
 - Exit code `10` says nothing about which tests failed or why; read the totals and the
   output for that.
-- `Inconclusive` is not a failure and not a pass: the plan's cap on tests per run left the
-  test unrun. The count is in the totals; the fix is on the plan side, not in the project.
+- `Inconclusive` is not a failure and not a pass: the plan's cap on tests per run, or on the
+  Starter plan the daily limit of checks, left the test unrun. The message says which. The
+  count is in the totals; the fix is on the plan side, not in the project.
 - A bare word is a whole name: `-f orders` selects nothing, `-f "*orders*"` selects by a
   part. Quote a filter with spaces.
 - A run with `-n` writes no output; a second run without `-n` is needed for the file or the

@@ -44,7 +44,7 @@ https://docs.justcat.it/reference/outputs/overview/
 - A program, a pipeline step that decides on the results, a script: `json`
   https://docs.justcat.it/reference/outputs/json/
 - The same data for reading by eye: `yaml` https://docs.justcat.it/reference/outputs/yaml/
-- A person, a file to hand over; the one format every plan writes: `xlsx`
+- A person, a file to hand over: `xlsx`
   https://docs.justcat.it/reference/outputs/xlsx/
 - A test report in Azure DevOps, GitLab, GitHub Actions or Jenkins: `junit`
   https://docs.justcat.it/reference/outputs/junit/
@@ -60,7 +60,7 @@ column or parameter names CAT recognizes: https://docs.justcat.it/reference/outp
 ## A database output is a data source plus a target
 
 `Database` names a data source the project already defines; its provider must be one of the
-four the page lists. Load the data-sources skill when the project has no data source for the
+providers the page lists. Load the data-sources skill when the project has no data source for the
 database that should receive the results. Then read the database's own page for the script
 that creates the table or the procedure, and create the objects from it rather than letting
 CAT create them with a privileged account:
@@ -68,6 +68,8 @@ CAT create them with a privileged account:
 - SQL Server https://docs.justcat.it/reference/outputs/sqlserver/
 - PostgreSQL https://docs.justcat.it/reference/outputs/postgres/
 - Oracle https://docs.justcat.it/reference/outputs/oracle/
+- DuckDB https://docs.justcat.it/reference/outputs/duckdb/ - a results history in a file when
+  there is no server; table only
 
 ## Check what you wrote
 
@@ -85,8 +87,8 @@ look at the format names. Then look at the file, or at the table. After a run, `
 `0` whatever the results, so a pipeline that must fail on a failed test reads an output,
 `junit` or `json`, not the exit code. https://docs.justcat.it/reference/cat-cli/run/
 
-Any exit code from 2 to 8 is a sign-in or plan problem. The Starter and Professional plans
-write `xlsx` only; every other format and every database output is refused on them, and the
+Any exit code from 2 to 8 is a sign-in or plan problem. The Starter plan writes
+no outputs; a project with any output is refused when it is opened, and the
 message says what the Team plan adds. Do not work around it; report what the message says.
 https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 
@@ -97,11 +99,15 @@ https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 - `Output` inside a test or a data source is silently a property of that test or data source,
   not an output. It is a root key.
 - A database item needs exactly one of `Table` and `Procedure`; neither or both fails the
-  open. A data source with another provider than the four fails the open.
+  open. A data source with another provider than the ones the page lists fails the open.
 - Without `{timestamp}` in `File`, every run overwrites the file; with it, every run adds
   one. A pipeline wants the fixed name, a history wants the timestamp or a database.
 - A relative `File` is resolved against the project file's directory, not the current
   directory; a missing directory is created.
 - Columns of a database table are matched by name, not by position; a column CAT does not
   recognize must be nullable or have a default, or every insert fails.
+- The data source a DuckDB output writes through must not carry `access_mode=READ_ONLY`; when
+  the results go into the tested database file, give the output a second data source on that
+  file without it. One CAT process has a DuckDB file at a time: two runs on one results file
+  at once fail with a lock error.
 - `Path` is the older name of `File`; write `File`.

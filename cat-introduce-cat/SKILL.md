@@ -41,9 +41,13 @@ CAT Pilot inside), CAT CLI (one executable, Windows, Linux, macOS), the PowerShe
 and the Python module all open the same project file and run the same engine:
 https://docs.justcat.it/reference/basics/cat-tools/
 
-Which plan unlocks which tool, and that unattended runs (pipelines, schedulers) are
-Enterprise only: https://docs.justcat.it/how-to-guides/licensing-and-admin/get-license/
+Which plan unlocks which tool, and that autonomous runs (inside a pipeline, a scheduler, an
+orchestrator or a container) are Enterprise only, while an agent working on a person's task
+makes an interactive run, in every plan: https://docs.justcat.it/how-to-guides/licensing-and-admin/get-license/
 https://docs.justcat.it/compare-plans/
+
+The Starter plan runs 500 checks per day (a test that ends Passed or Failed uses one); Team
+and Enterprise have no daily limit: https://docs.justcat.it/reference/basics/checks-per-day/
 
 How it wires into pipelines and schedulers:
 https://docs.justcat.it/what-is-cat/what-cat-actually-is/

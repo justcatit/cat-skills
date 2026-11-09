@@ -34,8 +34,11 @@ https://docs.justcat.it/reference/cat-cli/open/
   source or query the project does not define, a statement the provider refused (with the
   provider's own error text), a second-set property on a one-set expectation, a key that
   cannot be compared, a `NULL` in a key, an expired `Timeout`.
-- **Inconclusive**: the test was not run, because the plan caps the number of tests per run.
-  Nothing in the project is wrong. Report it; do not work around it.
+- **Inconclusive**: the test was not run, because of a plan limit, and the message says which:
+  the plan's cap on tests per run, or, on the Starter plan, the daily limit of 500 checks.
+  Nothing in the project is wrong. Report it, for the daily limit with the time it resets;
+  do not work around it.
+  https://docs.justcat.it/reference/basics/checks-per-day/
 
 What each result means and what a result carries:
 https://docs.justcat.it/reference/tests/results/
