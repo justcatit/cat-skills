@@ -45,8 +45,8 @@ https://docs.justcat.it/reference/basics/cli-powershell-python/
 Each test ends with exactly one of four results: `Passed`, `Failed` (the expectation does not
 hold; the message says why), `Error` (the expectation could not be evaluated: a missing data
 source, a statement the provider refused, a timeout, a wrong property) or `Inconclusive`
-(not run, because the plan caps the tests per run or, on the Starter plan, the daily limit of
-checks was reached). A test filtered out has no result at all.
+(not run, because on the Starter plan the daily limit of 500 checks was reached; the message
+says so). A test filtered out has no result at all.
 What each means and what a result carries:
 https://docs.justcat.it/reference/tests/results/
 
@@ -79,7 +79,7 @@ https://docs.justcat.it/reference/cat-cli/checks/
 `run` exits `0` when every selected test passed; `10` when any did not (`Failed`, `Error` or
 `Inconclusive`), or when the filter selected nothing. `--exitCode run` restores `0` whenever
 the run finished, whatever the results. `1` means the project did not open or the run aborted. `2` to `8` are sign-in and plan
-problems, not test problems; report what the message says and do not work around them:
+problems, not test problems; report what the message says and do not work around them (for `2`, the `cat-sign-in` skill):
 https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 https://docs.justcat.it/reference/cat-cli/run/#exit-code
 
@@ -100,8 +100,8 @@ https://docs.justcat.it/reference/project-file/root-settings/
   tests failed.
 - Exit code `10` says nothing about which tests failed or why; read the totals and the
   output for that.
-- `Inconclusive` is not a failure and not a pass: the plan's cap on tests per run, or on the
-  Starter plan the daily limit of checks, left the test unrun. The message says which. The
+- `Inconclusive` is not a failure and not a pass: on the Starter plan the daily limit of 500
+  checks was reached and left the test unrun; the message says so. The
   count is in the totals; the fix is on the plan side, not in the project.
 - A bare word is a whole name: `-f orders` selects nothing, `-f "*orders*"` selects by a
   part. Quote a filter with spaces.

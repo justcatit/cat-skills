@@ -3,7 +3,7 @@ name: cat-install-cat
 description: >
   Getting CAT onto a machine: which of the four tools to install (CAT Studio, CAT CLI, the
   PowerShell module, the Python module), how on Windows, Linux and macOS, what to check
-  afterwards, and how the plan unlocks it (a sign-in token for Starter and Team, a license
+  afterwards, and how the plan unlocks it (a sign-in for Starter and Team, a license
   key for Enterprise; the PowerShell and Python modules need an Enterprise license key). Obligatory reading
   before installing or updating any CAT tool, before setting a license key or a portal
   token, and whenever a CAT command refuses to run with an exit code from 2 to 8.
@@ -64,8 +64,8 @@ The plan decides what runs; the machine holds the unlock:
   autonomous runs (inside a pipeline, a scheduler, an orchestrator or a container). The variable wins over the stored key, and a value it cannot
   use refuses the run (exit code `8`) rather than falling back. Where it
   lives and what it is not: https://docs.justcat.it/how-to-guides/licensing-and-admin/apply-license-key/
-- **Starter and Team**: a personal access token from the portal in the environment variable
-  `CAT_PORTAL_TOKEN`; interactive runs only. You may run CAT when a person gave you the task
+- **Starter and Team**: a sign-in to CAT Portal, which is the `cat-sign-in` skill;
+  interactive runs only. You may run CAT when a person gave you the task
   and you work on an ordinary machine; the task need not be about testing. A run inside a
   CI/CD pipeline, a scheduler, an orchestrator or a container is an autonomous run and needs
   Enterprise, also when a person starts it by hand and also in your own container. CAT
@@ -85,10 +85,12 @@ first command to run when a verb refuses.
 
 ## The traps
 
-- A refusal is a plan or sign-in problem, never a broken install: `2` no usable token, `3`
+- A refusal is a plan or sign-in problem, never a broken install: `2` nobody is signed in or
+  the token was rejected: the `cat-sign-in` skill, `3`
   the plan does not include this tool, `4` portal unreachable and no cache, `5` expired, `6`
-  an autonomous run on a plan that allows interactive runs only, `7` a plan limit refused the operation (a
-  per-project limit, or on the Starter plan no checks left today), `8` `CAT_LICENSE_KEY`
+  an autonomous run on a plan that allows interactive runs only, `7` a plan limit refused the operation (the
+  project writes an output the plan does not allow, or on the Starter plan no checks are left today or CAT can
+  reach neither CAT Portal nor its count on this computer), `8` `CAT_LICENSE_KEY`
   holds no key CAT can use. Report the message;
   do not work around it, and never put a key or a token into a project file.
 - The key and the token are per machine **and per account**: a key set under one user is

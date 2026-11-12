@@ -132,5 +132,3 @@ https://docs.justcat.it/reference/tests/results/
 - A two-set test with unsorted sets fails for the wrong reason, on rows that exist on both
   sides. A key with `NULL`s or duplicates is an error or a warning inside the message.
 - `Timeout` is in seconds; `0` means no limit, and an expired test ends in `Error`.
-- A plan may cap the number of tests in a project; the message names the cap. Do not work
-  around it; report it.

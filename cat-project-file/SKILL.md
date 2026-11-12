@@ -99,7 +99,7 @@ reason when the project does not open; `-l Information` shows where loading stop
 lists the tests by full name. https://docs.justcat.it/reference/cat-cli/show/
 
 Any exit code from 2 to 8 is a sign-in or plan problem, not a file problem. Do not work
-around it; report what the message says.
+around it; report what the message says (for exit code 2, the `cat-sign-in` skill).
 https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 
 ## The traps

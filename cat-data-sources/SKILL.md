@@ -92,7 +92,7 @@ answer is a result, not a tool error: `Success` is false in PowerShell, `success
 in Python.
 
 Any exit code from 2 to 8 is a sign-in or plan problem, not a data source problem. Do not
-work around it; report what the message says. The codes:
+work around it; report what the message says (for exit code 2, the `cat-sign-in` skill). The codes:
 https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 
 Once the data source answers and you want to try a statement of your own through it, `exec`

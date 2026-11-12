@@ -34,7 +34,7 @@ Tests:
 ```
 
 What a template is, the substitution rules, what happens with no rows, with a bad query
-name, and with the plan's cap: https://docs.justcat.it/reference/tests/templates/
+name: https://docs.justcat.it/reference/tests/templates/
 
 The metadata query is an ordinary query definition; its properties:
 https://docs.justcat.it/reference/queries/properties/
@@ -70,7 +70,9 @@ the next expansion applies to every row. https://docs.justcat.it/reference/tests
 - A `NULL` in a row becomes an empty string, silently.
 - A query returning no rows produces no tests and no error; a project that "lost" tests
   usually has a metadata query that now returns nothing.
-- Every generated test counts towards the plan's tests per project; a family of a thousand
-  tables is a thousand tests.
+- On the Starter plan each generated test that ends `Passed` or `Failed` uses one of 500
+  checks per day; a family of a thousand tables cannot run in full in one day, and the tests
+  beyond the checks left end `Inconclusive`. Run a filtered part:
+  https://docs.justcat.it/reference/basics/checks-per-day/
 - `Name` and `Expectation` are required on the template as on a test, and the name must
   carry a placeholder, or every generated test has the same full name.

@@ -34,8 +34,8 @@ https://docs.justcat.it/reference/cat-cli/open/
   source or query the project does not define, a statement the provider refused (with the
   provider's own error text), a second-set property on a one-set expectation, a key that
   cannot be compared, a `NULL` in a key, an expired `Timeout`.
-- **Inconclusive**: the test was not run, because of a plan limit, and the message says which:
-  the plan's cap on tests per run, or, on the Starter plan, the daily limit of 500 checks.
+- **Inconclusive**: the test was not run, because on the Starter plan the daily limit of 500 checks
+  was reached, and the message says so.
   Nothing in the project is wrong. Report it, for the daily limit with the time it resets;
   do not work around it.
   https://docs.justcat.it/reference/basics/checks-per-day/
@@ -84,7 +84,7 @@ Then run that one test again with the same command, and read the result again.
 ## The traps
 
 - Exit code `0` does not mean the tests passed, and `1` does not mean a test failed: `1` is
-  a project that did not open. Codes `2` to `8` are sign-in and plan problems.
+  a project that did not open. Codes `2` to `8` are sign-in and plan problems (for `2`, the `cat-sign-in` skill).
   https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 - With `Maximum errors logged` at its default of `1`, the message shows one offending row and
   says the scan was incomplete; raising it to see more costs a full read on a large set.

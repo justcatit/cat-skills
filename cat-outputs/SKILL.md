@@ -84,12 +84,12 @@ catcli run -f "*<part of one test's full name>*"
 
 `-n` skips every output, so it does not check them; `show` opens the project but does not
 look at the format names. Then look at the file, or at the table. After a run, `run` exits
-`0` whatever the results, so a pipeline that must fail on a failed test reads an output,
-`junit` or `json`, not the exit code. https://docs.justcat.it/reference/cat-cli/run/
+`10` unless every selected test passed; an output, `junit` or `json`, carries the report and
+the details. https://docs.justcat.it/reference/cat-cli/run/
 
 Any exit code from 2 to 8 is a sign-in or plan problem. The Starter plan writes
 no outputs; a project with any output is refused when it is opened, and the
-message says what the Team plan adds. Do not work around it; report what the message says.
+message says what the Team plan adds. Do not work around it; report what the message says (for exit code 2, the `cat-sign-in` skill).
 https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
 
 ## The traps

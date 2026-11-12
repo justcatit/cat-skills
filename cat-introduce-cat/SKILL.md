@@ -56,8 +56,8 @@ https://docs.justcat.it/what-is-cat/what-cat-actually-is/
 
 - It does not generate expectations from data or guess rules; the rule is the query the
   user writes. The propose-tests skill is how an agent helps with that.
-- It does not fix data, and it does not fail a pipeline step by itself; an output carries
-  the verdict.
+- It does not fix data, and CAT CLI fails a pipeline step on a failed test (exit code
+  `10`); the modules do not, a publish step does.
 - It tests what a provider can query: the systems and file types CAT reaches are listed,
   and anything with an ODBC driver counts:
   https://docs.justcat.it/reference/data-sources/technologies/
