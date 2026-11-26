@@ -94,6 +94,22 @@ knowledge:
   logged` and `Maximum sample column length`, and what `Log number of errors` costs:
   https://docs.justcat.it/reference/tests/failure-message/
 
+## A few known values are entered in the test
+
+A query compared with a handful of values somebody knows (the twelve month numbers, two
+status codes, the totals of a closed year) needs no second system and no SQL for them:
+`Second data source: EnteredData`, which every project has without declaring it, and `Second
+query` holds the rows as a small comma-separated text. The expectation says how the values
+are meant: `sets match` for exactly these, `second contains first` for only these, `contains`
+for at least these. The form is strict on purpose; read the page before writing the rows, and
+keep values that need more than it offers (another form of a date, a provider's own
+literals, an expression) as a query against another data source:
+https://docs.justcat.it/reference/tests/entered-data/
+
+The rows need not be typed: `catcli exec` against the system that is known to be right prints
+them as CSV, ready to paste as the second query. What does not come back the same:
+https://docs.justcat.it/reference/tests/entered-data/#take-the-rows-from-a-query
+
 ## Name it the way the project does
 
 Read the existing `Tests:` first. Use the suites, test cases and tags the project already
@@ -106,7 +122,8 @@ https://docs.justcat.it/reference/tests/properties/#full-name
 ## Check what you wrote
 
 `catcli show -t` lists every test by full name, and fails when the project file does not
-open; `-f <text>` narrows the list to one suite or test.
+open; `-f <text>` narrows the list to one suite or test, and `-i` and `-e` select by tags as
+`run` does. `catcli show -d -f "<full name>"` prints every property of that test.
 https://docs.justcat.it/reference/cat-cli/show/
 
 Running the tests and reading the results is a decision for the user, not part of writing.

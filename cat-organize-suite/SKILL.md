@@ -56,7 +56,7 @@ generates. https://docs.justcat.it/reference/tests/templates/
 ## Moving definitions without breaking the project
 
 - Move tests verbatim; the properties and their names do not change with the storage.
-- Compare `catcli show -s` and `catcli show -t` before and after: the same suites, the same
+- Compare `catcli show` and `catcli show -t` before and after: the same suites, the same
   count, the same data sources in use. https://docs.justcat.it/reference/cat-cli/show/
 - Paths in a list entry are relative to the project file; `%NAME%` works in them.
 - CAT Studio reads every list and shows the definitions; it saves only what it can write

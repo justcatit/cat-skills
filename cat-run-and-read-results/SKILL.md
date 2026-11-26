@@ -31,7 +31,8 @@ combine. `-n` skips every output for an ad-hoc run. `-l Error` prints the failed
 messages as they finish; the default prints only the result lines. Every option, and the
 examples: https://docs.justcat.it/reference/cat-cli/run/
 
-To see what a filter would select before running it: `catcli show -t -f "<pattern>"`.
+To see what a filter would select before running it: `catcli show -t` with the same `-f`, `-i`
+and `-e`.
 https://docs.justcat.it/reference/cat-cli/show/
 
 The same run from CAT Studio, the PowerShell module and the Python module:

@@ -93,10 +93,13 @@ https://docs.justcat.it/reference/project-file/environment-variables/
 
 ## Check what you wrote
 
-`catcli show -s` opens the project and prints what it resolved: every list, every data
-source with the number of tests using it, the suites, the settings. It exits `1` with the
-reason when the project does not open; `-l Information` shows where loading stopped. `-t`
-lists the tests by full name. https://docs.justcat.it/reference/cat-cli/show/
+`catcli show` opens the project and prints what it resolved: every data source with the
+number of tests using it, the queries, the suites, the templates, the outputs, every list with
+the number of items it gave, the threads. It exits `1` with the reason on standard error when
+the project does not open; `-l Information` shows where loading stopped. `-t` lists the
+tests by full name. `catcli show --raw` prints the project as written, `%NAME%` still in
+place: compare it with `catcli show` to see whether a variable was used and what it became.
+https://docs.justcat.it/reference/cat-cli/show/
 
 Any exit code from 2 to 8 is a sign-in or plan problem, not a file problem. Do not work
 around it; report what the message says (for exit code 2, the `cat-sign-in` skill).
@@ -117,3 +120,5 @@ https://docs.justcat.it/reference/cat-cli/introduction/#exit-codes
   Write the current names.
 - A project with `Tests:` but no data source, or the reverse, does not open, and the message
   names the missing key.
+- A data source or query name declared twice, whatever its case and the whitespace around
+  it, does not open either, and the message names every spelling.

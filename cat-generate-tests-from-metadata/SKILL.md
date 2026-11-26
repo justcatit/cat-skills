@@ -36,8 +36,16 @@ Tests:
 What a template is, the substitution rules, what happens with no rows, with a bad query
 name: https://docs.justcat.it/reference/tests/templates/
 
+`Metadata` finds the query whatever its case; two queries of one name (any case) fail the
+open.
+
 The metadata query is an ordinary query definition; its properties:
 https://docs.justcat.it/reference/queries/properties/
+
+The family need not come from a system. A short list typed by hand (five regions, three
+file names) drives a template through a query definition with `Data source: EnteredData`
+and the rows as its `Query`; how a placeholder gets such a value is on the same page:
+https://docs.justcat.it/reference/tests/entered-data/#in-a-test-template
 
 ## The three steps
 
@@ -51,11 +59,14 @@ that never ran generates the same mistake once per row.
 ## Check what you wrote
 
 `catcli show -t` lists the generated tests by full name, one per row, and the template is
-not among them; `catcli show -s` has the count. A template whose query names a missing query
-or data source, or whose query fails, fails the open, and the message names the template.
-https://docs.justcat.it/reference/cat-cli/show/
+not among them; `catcli show` has, per template, the number of tests it generated. A
+template whose query names a missing query or data source, or whose query fails, fails the
+open, and the message names the template. `catcli show --raw` still opens the project then,
+because it expands nothing, and `catcli show -d --raw -f "<template>"` prints the template as
+written. https://docs.justcat.it/reference/cat-cli/show/
 
-Those listed names are in no file, and the listing does not say which template produced them:
+Those listed names are in no file. `catcli show -d -f "<full name>"` prints a generated test
+in full and names the template that produced it:
 never edit a generated test, and never write one into the project file as a test of its own.
 A change to a generated test — a tag as much as a query — is a change to the template, which
 the next expansion applies to every row. https://docs.justcat.it/reference/tests/templates/

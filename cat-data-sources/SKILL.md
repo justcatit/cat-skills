@@ -9,7 +9,9 @@ description: >
 # Data sources
 
 A data source is a named entry under `Data sources:` in the project file (`*.cat.yaml`); tests
-refer to it by that name. You edit the file directly, so this skill is not a sequence of
+refer to it by that name. One exception is always there and is never declared: `EnteredData`,
+for a few expected values typed into the test itself. https://docs.justcat.it/reference/tests/entered-data/
+You edit the file directly, so this skill is not a sequence of
 steps: it is what you must read before you write, and what to check after. Every fact is on
 the documentation page it links; the same page as markdown is at the URL with `index.md`
 appended, which is the form to read when your fetch tool summarizes HTML.
@@ -127,11 +129,13 @@ When a test or a statement fails, read the error against these, in order:
   are changed where they are stored, not in the project file.
   https://docs.justcat.it/reference/project-file/lists/
 - A data source that already points at the same system is the one to use. CAT does not
-  detect two entries for one system, and a test would use either.
+  detect two entries for one system, and a test would use either. A name can be used once,
+  whatever its case and the whitespace around it: a project with `Sales` and `SALES` (or
+  `"Sales "`) does not open, and the message names both.
 - Renaming: tests refer to the data source by `Data source`, `First data source` and `Second
   data source`, queries by `Data source`; the keys are also accepted with underscores or
   without spaces and in any case (`DATA_Source`, `FirstDataSource`), and the match on the
-  name ignores case. Change every reference, in the project file and in every file a list
+  name ignores case and the whitespace before and after it (a stray space or tab in a cell). Change every reference, in the project file and in every file a list
   points at, then run the project: a test still on the old name ends in an error that names
   it and lists the data sources that do exist.
   https://docs.justcat.it/reference/project-file/naming-conventions/
@@ -146,6 +150,7 @@ Csv@2 https://docs.justcat.it/reference/data-sources/providers/csv-2/ ·
 Databricks@1 https://docs.justcat.it/reference/data-sources/providers/databricks-1/ ·
 DuckDB@1 https://docs.justcat.it/reference/data-sources/providers/duckdb-1/ ·
 Dax@2 https://docs.justcat.it/reference/data-sources/providers/dax-2/ ·
+EnteredData@1 https://docs.justcat.it/reference/tests/entered-data/ ·
 Excel@2 https://docs.justcat.it/reference/data-sources/providers/excel-2/ ·
 MySql@1 https://docs.justcat.it/reference/data-sources/providers/mysql-1/ ·
 Odbc@1 https://docs.justcat.it/reference/data-sources/providers/odbc-1/ ·

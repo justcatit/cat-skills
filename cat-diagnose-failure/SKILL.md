@@ -22,7 +22,10 @@ The console line shows only the result. The message is in the project's outputs,
 console when the run uses `-l Error`, or one test at a time with `catcli open` and its
 `result` command, which shows the description, the message and both queries side by side.
 Re-run one test by name rather than the project: `catcli run -f "*.<name>" -n -l Error`.
+`catcli show -d -f "<full name>"` prints the test's query and data source after variables and
+placeholders are resolved; add `--raw` to see them as written.
 https://docs.justcat.it/reference/cat-cli/run/
+https://docs.justcat.it/reference/cat-cli/show/
 https://docs.justcat.it/reference/cat-cli/open/
 
 ## First the result, then the message

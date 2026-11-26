@@ -115,7 +115,10 @@ fails today with both numbers in the message and runs after every load from now 
 rung disagrees, or there is only one end, pin the number: the query that computes it plus the
 condition that means wrong, expecting `set is empty`, so the next drift is caught:
 https://docs.justcat.it/how-to-guides/test-patterns/my-expectation-does-not-exist/
-A closed period is the classic pin.
+A closed period is the classic pin. When the pin is the value itself, the figure the user
+expects and no rule around it, enter that value in the test, with `EnteredData` as the second
+data source; do not write it as a query against some data source:
+https://docs.justcat.it/reference/tests/entered-data/
 
 ## The traps
 
